@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  main:
+    banner-mode: "off"
+  ai:
+    mcp:
+      server:
+        name: orders
+        version: 1.0.0
+        protocol: STATELESS
+        type: SYNC
+        instructions: >
+          Tools for the shop's order system. Read tools are safe to call.
+          refund_order only previews unless confirm is true; show the preview to the user first.
+
+demo:
+  # The MCP endpoint needs "Authorization: Bearer <key>". No default on purpose: the app refuses to start without one.
+  mcp-api-key: ${MCP_API_KEY}
+  # Refunds above this, added up per order, need a human in the admin panel, whatever the assistant asks for.
+  refund-limit-eur: "100.00"
+
+logging:
+  level:
+    root: WARN
+    dev.demo: INFO
